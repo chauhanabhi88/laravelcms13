@@ -14,7 +14,7 @@
             <thead>
                 <tr class="data-heading">
                     
-                    @include('core::partials.sorting',['langPath' => 'cron::cron_schedule.titles'])
+                    @include('core::partials.sorting', ['langPath' => 'cron::cron_schedule.titles', 'displayMassDeleteCheckbox' => auth()->user()->can('admin.schedule.mass_delete')])
                     <th data-sortable="false">{{ trans('core::core.titles.actions') }}</th>
                 </tr>
             </thead>
@@ -22,7 +22,7 @@
                     @forelse ($collection as $schedule)
                         <tr>
                             @can('admin.schedule.mass_delete')
-                                <td>{!! normalCheckbox('selectedCategory[]','',$errors, $schedule->id, false, ['class' => "select-item", 'data-id' => $schedule->id]) !!}</td>
+                                <td>{!! normalCheckbox('selectedCategory[]','',$errors, $schedule->id, ['class' => "select-item", 'data-id' => $schedule->id, 'grid' => true]) !!}</td>
                             @endcan
                             <td>{{ $schedule->id }}</td>
                             <td>{{ wordWrapper($schedule->title) }}</td>
@@ -34,7 +34,7 @@
                             @endif
                             <td>{{ (isset($statusOptions[$schedule->status]) && $statusOptions[$schedule->status]) ? $statusOptions[$schedule->status] : "-" }}</td>
                             <td>{{ getFormatedDate($schedule->execute_date, getGridDateFormat()) }}</td>
-                            <td>{{ getFormatedDate($schedule->finished_date, getGridDateFormat()) }}</td>
+                            <td>{{ $schedule->finished_date ? getFormatedDate($schedule->finished_date, getGridDateFormat()) : '-' }}</td>
                             <td>{{ getFormatedDate($schedule->created_at, getGridDateFormat()) }}</td>
                             <td>
                                 @can('admin.cron_schedule.delete')
