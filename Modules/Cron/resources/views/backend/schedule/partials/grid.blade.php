@@ -15,7 +15,7 @@
         <table class="table table-bordered table-striped table-hover text-nowrap">
             <thead>
                 <tr class="data-heading">
-                    @include('core::partials.sorting')
+                    @include('core::partials.sorting', ['displayMassDeleteCheckbox' => auth()->user()->can('admin.schedule.mass_delete')])
                     <th data-sortable="false" class="sticky-action">{{ trans('core::core.titles.actions') }}</th>
                 </tr>
             </thead>
@@ -23,7 +23,7 @@
                     @forelse ($collection as $schedule)
                         <tr>
                             @can('admin.schedule.mass_delete')
-                                <td>{!! normalCheckbox('selectedCategory[]','',$errors, $schedule->id, false, ['class' => "select-item", 'data-id' => $schedule->id]) !!}</td>
+                                <td>{!! normalCheckbox('selectedCategory[]','',$errors, $schedule->id, ['class' => "select-item", 'data-id' => $schedule->id, 'grid' => true]) !!}</td>
                             @endcan
                             @foreach ($columns as $column)
                                 @php 
@@ -41,7 +41,7 @@
                                     @endphp
                                     <td>{{ wordWrapper($value) ?? "-" }}</td>
                                 @elseif(in_array($columnCode,['created_at','execute_date','finished_date']))
-                                    <td>{{ getFormatedDate($schedule[$columnCode], getGridDateFormat()) }}</td>
+                                    <td>{{ $schedule[$columnCode] ? getFormatedDate($schedule[$columnCode], getGridDateFormat()) : '-' }}</td>
                                 @else
                                     <td>{{$value}}</td>
                                 @endif
